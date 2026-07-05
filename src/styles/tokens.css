@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Design tokens, exposed as Tailwind v4 theme variables.
+   Usage anywhere in the app: bg-shield-500, text-consent-600, etc.
+--------------------------------------------------------------------- */
+@theme {
+  --font-display: 'DM Sans', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  /* Core */
+  --color-ig-ink: #0A0A0F;
+  --color-ig-white: #FFFFFF;
+
+  /* Teen Shield trust palette — deep indigo (guardian/authority) + signal blue (verification) */
+  --color-shield-950: #0B1130;
+  --color-shield-900: #121A45;
+  --color-shield-700: #23327A;
+  --color-shield-500: #3B54D6;
+  --color-shield-400: #5B74E8;
+  --color-shield-100: #E7EBFC;
+  --color-shield-050: #F4F6FE;
+
+  /* Consent / success */
+  --color-consent-600: #1E9E5A;
+  --color-consent-500: #2ABB6E;
+  --color-consent-100: #DCF6E7;
+
+  /* Risk / attention */
+  --color-risk-600: #D62E4A;
+  --color-risk-500: #F03D5C;
+  --color-risk-100: #FDE4E8;
+
+  /* Amber — pending / review */
+  --color-amber-600: #B9791A;
+  --color-amber-500: #F0A425;
+  --color-amber-100: #FDF0DA;
+
+  /* Neutrals */
+  --color-gray-950: #101114;
+  --color-gray-800: #24262B;
+  --color-gray-600: #565A63;
+  --color-gray-400: #9296A0;
+  --color-gray-200: #E4E6EA;
+  --color-gray-100: #F0F1F4;
+  --color-gray-050: #F8F9FB;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(11,17,48,0.04), 0 8px 24px rgba(11,17,48,0.06);
+  --shadow-raised: 0 4px 12px rgba(11,17,48,0.10), 0 16px 40px rgba(11,17,48,0.10);
+  --shadow-phone: 0 2px 8px rgba(0,0,0,0.15), 0 30px 60px -20px rgba(11,17,48,0.35);
+}
+
+/* Instagram brand gradient — used sparingly, brand-recognition only.
+   Not a theme color since it's a gradient, not a flat token. */
+:root {
+  --ig-gradient: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-gray-050);
+  font-family: var(--font-body);
+  color: var(--color-ig-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--color-shield-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
